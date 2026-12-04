@@ -225,7 +225,7 @@ services:
   # Smarthome - Production server
   smarthome:
     <<: *dns
-    image: nmarsman/smarthome-hub:2026.11
+    image: nmarsman/smarthome-hub:2026.11@sha256:7b10cccf72deae02cc0998ed00d83778c06eab3e115fb75b45ad373149103b3e
     hostname: smarthome-hub
     restart: unless-stopped
     ports:
