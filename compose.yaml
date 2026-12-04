@@ -61,7 +61,7 @@ services:
 
   # Certbot - Used to automatically renew certificates.
   certbot:
-    image: certbot/certbot:v5.9.0@sha256:bc93cb710b413e6b456d622f9b0133b3e109c0a78c2ed9976af43d209b0a1805
+    image: certbot/certbot:v5.10.0@sha256:c5698da859429ccee0fcc299a8000368198222d1f9e789ab6e388b491e8ce06d
     command:
       - renew
       - --deploy-hook
@@ -80,7 +80,7 @@ services:
 
   # Code server - Used to be able to edit files (e.g. compose.yaml) from the browser.
   code-server:
-    image: codercom/code-server:4.145.2@sha256:09565f9e07f5624554e295e8bab0e2fec4a7c533eb3cff459ed6596a4d3d7c1c
+    image: codercom/code-server:4.146.0@sha256:fc708b18f6c613b5a9d00f1d1801e58376d3df9c5b5de77f5c02d67b711f99c9
     container_name: code-server
     ports:
       - 3000:8080
@@ -138,7 +138,7 @@ services:
 
   # MQTT - Server that is used by the smarthome platform, smart meter integration and zigbee2mqtt to communicate.
   mqtt:
-    image: eclipse-mosquitto:2.1.2-alpine@sha256:75d6662dee52c947dc9dd9c29f1d8d7ffef78ddaf38001caa09755681e8bbc98
+    image: eclipse-mosquitto:2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
     restart: unless-stopped
     command: "mosquitto -c /mosquitto/config/mosquitto.conf"
     ports:
@@ -248,7 +248,7 @@ services:
   # Smarthome - Development server
   smarthome-dev:
     <<: *dns
-    image: nmarsman/smarthome-hub:2026.11
+    image: nmarsman/smarthome-hub:2026.12-SNAPSHOT
     hostname: smarthome-hub
     restart: unless-stopped
     ports:
@@ -259,18 +259,21 @@ services:
       - ENV_AUTH_JWT_REALM=smarthome-app
       - ENV_AUTH_JWT_ISSUER=https://keycloak.marsys.network/realms/smarthome
       - ENV_AUTH_JWT_JWK_URL=https://keycloak.marsys.network/realms/smarthome/protocol/openid-connect/certs
+      - ENV_MQTT_BROKER_HOST=${SMARTHOME_MQTT_SERVER}
+      - ENV_MQTT_BROKER_USERNAME=${SMARTHOME_MQTT_USERNAME}
+      - ENV_MQTT_BROKER_PASSWORD=${SMARTHOME_MQTT_PASSWORD}
       - OSHI_UTIL_SYS_PATH=/host/sys
     volumes:
       - /sys:/host/sys:ro
       - /etc/os-release:/etc/os-release:ro
     networks:
       network:
-        ipv4_address: 10.5.0.51
+        ipv4_address: 10.5.0.53
 
 
   # VPN - VPN to home server
   wireguard:
-    image: lscr.io/linuxserver/wireguard:latest@sha256:236f9a9a89c701bc83f6d41007157dc77361114d14e56a08e846bb4499622e97
+    image: lscr.io/linuxserver/wireguard:latest@sha256:46c207bbe7dfaec357eba677f9a636df0f0619a692323a88ba077f803328235c
     container_name: wireguard
     cap_add:
       - NET_ADMIN
@@ -296,7 +299,7 @@ services:
 
   # Zigbee2mqtt - Connects zigbee to mqtt
   zigbee2mqtt:
-    image: koenkk/zigbee2mqtt:2.14.3@sha256:fb4a6b0f6868ad1cd6a9996479802b2420e599c3463b62bbff8c8cd9a908f43a
+    image: koenkk/zigbee2mqtt:2.14.4@sha256:c8148d9f81561af71078b4d74515911748366c32ca6e8a722923b6d2e53ec76a
     restart: unless-stopped
     ports:
       - 8001:8001
