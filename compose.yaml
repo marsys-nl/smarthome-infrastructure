@@ -236,6 +236,9 @@ services:
       - ENV_AUTH_JWT_REALM=smarthome-app
       - ENV_AUTH_JWT_ISSUER=https://keycloak.marsys.network/realms/smarthome
       - ENV_AUTH_JWT_JWK_URL=https://keycloak.marsys.network/realms/smarthome/protocol/openid-connect/certs
+      - ENV_MQTT_BROKER_HOST=${SMARTHOME_MQTT_SERVER}
+      - ENV_MQTT_BROKER_USERNAME=${SMARTHOME_MQTT_USERNAME}
+      - ENV_MQTT_BROKER_PASSWORD=${SMARTHOME_MQTT_PASSWORD}
       - OSHI_UTIL_SYS_PATH=/host/sys
     volumes:
       - /sys:/host/sys:ro
