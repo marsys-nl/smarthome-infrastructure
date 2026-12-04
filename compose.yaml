@@ -225,7 +225,7 @@ services:
   # Smarthome - Development server
   smarthome-dev:
     <<: *dns
-    image: nmarsman/smarthome-hub:2026.10-SNAPSHOT
+    image: nmarsman/smarthome-hub:2026.12-SNAPSHOT
     hostname: smarthome-hub
     restart: unless-stopped
     ports:
