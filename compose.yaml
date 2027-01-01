@@ -273,7 +273,7 @@ services:
 
   # VPN - VPN to home server
   wireguard:
-    image: lscr.io/linuxserver/wireguard:latest@sha256:8788ed1dbd7987b8bd2bf099bc0b5fe575d6ed3182001ffd9f8bd04b99911f0b
+    image: lscr.io/linuxserver/wireguard:latest@sha256:1f8e03a8c67d9c8ce1c468cd467f78de58c87caf5ac98fb97a2a944c88168aa5
     container_name: wireguard
     cap_add:
       - NET_ADMIN
